@@ -1,0 +1,24 @@
+# Draws this profile from profile.json. The design comes from github.com/kbdevs/eco-readme, so
+# changes there show up here on the next run. Nothing in this file needs editing.
+name: eco readme
+
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [profile.json, .github/workflows/eco-readme.yml]
+
+permissions:
+  contents: write
+
+concurrency: eco-readme
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: kbdevs/eco-readme@main

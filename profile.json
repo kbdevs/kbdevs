@@ -1,16 +1,27 @@
 {
   "name": "Karsten",
   "intro": [
-    "I'm working on EcoGPT. We're building a playground for your ideas.",
+    "I'm working on [EcoGPT](https://ecogpt.com). We're building a playground for your ideas.",
     "Our mission is to build AI tools that help people create, learn, and have fun."
   ],
   "socials": {
-    "x": "",
+    "x": "KarstenPalmer",
     "instagram": "",
-    "linkedin": ""
+    "linkedin": "karsten-b-palmer",
+    "huggingface": "karsten-ml",
+    "website": "karstenpalmer.com"
   },
   "sections": {
-    "Experience": [],
-    "Accomplishments": []
+    "Experience": [
+      "Founding engineer @ [EcoGPT](https://ecogpt.com) (6M users, 825k trees planted)",
+      "Co-founder @ [Peak Security](https://peaksecurity.us) (30k+ companies audited)",
+      "Security engineer @ [Eight Sleep](https://www.eightsleep.com) (summer 2026)",
+      "Member of technical staff @ [Cerebral Valley](https://cerebralvalley.ai) (2026)"
+    ],
+    "Status": [
+      "Trained EcoGPT's AI humanizer and AI text detector, both open on [Hugging Face](https://huggingface.co/ecogpt)",
+      "Raised inference throughput 3.5x on NVIDIA B300s in benchmarks and cut time to first token 51% in production",
+      "800 SAT Math"
+    ]
   }
 }
