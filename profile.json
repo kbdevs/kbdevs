@@ -18,10 +18,16 @@
       "Security engineer @ [Eight Sleep](https://www.eightsleep.com) (summer 2026)",
       "Member of technical staff @ [Cerebral Valley](https://cerebralvalley.ai) (2026)"
     ],
-    "Status": [
-      "Trained EcoGPT's AI humanizer and AI text detector, both open on [Hugging Face](https://huggingface.co/ecogpt)",
-      "Raised inference throughput 3.5x on NVIDIA B300s in benchmarks and cut time to first token 51% in production",
-      "800 SAT Math"
+    "Stats": [
+      "**17** years old, coding since 11",
+      "**3.5x** inference throughput on NVIDIA B300s in benchmarks",
+      "**51%** less time to first token in production",
+      "**3.3x** faster CI, from 8m 39s to 2m 38s",
+      "**67%** lower CI runner costs",
+      "**91%** fewer test files",
+      "**11k+** downloads of the AI humanizer I trained, open on [Hugging Face](https://huggingface.co/ecogpt) with our AI text detector",
+      "**70%** month-over-month revenue growth at Peak Security for its first eight months",
+      "**800** SAT Math"
     ]
   }
 }
