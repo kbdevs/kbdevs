@@ -1,5 +1,5 @@
-# Draws this profile from profile.json. The design comes from github.com/kbdevs/eco-readme, so
-# changes there show up here on the next run. Nothing in this file needs editing.
+# Draws this profile from profile.json with the kit in .eco. The kit is a copy: it is edited in
+# ecogpt-mono, in hq/tools/github-profile, and an update replaces .eco and this file.
 name: eco readme
 
 on:
@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [profile.json, .github/workflows/eco-readme.yml]
+    paths: [profile.json, '.eco/**', .github/workflows/eco-readme.yml]
 
 permissions:
   contents: write
@@ -21,4 +21,16 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: kbdevs/eco-readme@main
+      - name: Get the WebP encoder
+        run: |
+          for wait in 0 10 30; do
+            sleep "$wait"
+            sudo apt-get update -qq && sudo apt-get install -y -qq webp && exit 0
+          done
+          exit 1
+      - name: Draw
+        env:
+          LOGIN: ${{ github.repository_owner }}
+        run: node .eco/src/render.mjs
+      - name: Publish
+        run: bash .eco/publish.sh
