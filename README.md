@@ -15,10 +15,16 @@ Our mission is to build AI tools that help people create, learn, and have fun.
 - Security engineer @ [Eight Sleep](https://www.eightsleep.com) (summer 2026)
 - Member of technical staff @ [Cerebral Valley](https://cerebralvalley.ai) (2026)
 
-**Status**
+**Stats**
 
-- Trained EcoGPT's AI humanizer and AI text detector, both open on [Hugging Face](https://huggingface.co/ecogpt)
-- Raised inference throughput 3.5x on NVIDIA B300s in benchmarks and cut time to first token 51% in production
-- 800 SAT Math
+- **17** years old, coding since 11
+- **3.5x** inference throughput on NVIDIA B300s in benchmarks
+- **51%** less time to first token in production
+- **3.3x** faster CI, from 8m 39s to 2m 38s
+- **67%** lower CI runner costs
+- **91%** fewer test files
+- **11k+** downloads of the AI humanizer I trained, open on [Hugging Face](https://huggingface.co/ecogpt) with our AI text detector
+- **70%** month-over-month revenue growth at Peak Security for its first eight months
+- **800** SAT Math
 
 <p><a href="https://github.com/ethan-leonard"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/kbdevs/kbdevs/output/team-1.png"><source media="(max-width: 543px)" srcset="https://raw.githubusercontent.com/kbdevs/kbdevs/output/team-1-small.webp"><img alt="Ethan on GitHub" src="https://raw.githubusercontent.com/kbdevs/kbdevs/output/team-1.webp" width="25%"></picture></a><a href="https://github.com/blakeandersonw"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/kbdevs/kbdevs/output/team-2.png"><source media="(max-width: 543px)" srcset="https://raw.githubusercontent.com/kbdevs/kbdevs/output/team-2-small.webp"><img alt="Blake on GitHub" src="https://raw.githubusercontent.com/kbdevs/kbdevs/output/team-2.webp" width="25%"></picture></a><a href="https://github.com/Timmy0x"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/kbdevs/kbdevs/output/team-3.png"><source media="(max-width: 543px)" srcset="https://raw.githubusercontent.com/kbdevs/kbdevs/output/team-3-small.webp"><img alt="Timmy on GitHub" src="https://raw.githubusercontent.com/kbdevs/kbdevs/output/team-3.webp" width="25%"></picture></a><a href="https://github.com/kbdevs"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/kbdevs/kbdevs/output/team-4.png"><source media="(max-width: 543px)" srcset="https://raw.githubusercontent.com/kbdevs/kbdevs/output/team-4-small.webp"><img alt="Karsten on GitHub" src="https://raw.githubusercontent.com/kbdevs/kbdevs/output/team-4.webp" width="25%"></picture></a></p>
