@@ -1,4 +1,4 @@
-// The brand bold as pixels, in three sizes. A name becomes a list of lit points in its own box.
+// The brand bold as pixels, in four sizes. A name becomes a list of lit points in its own box.
 import { readFileSync } from 'node:fs';
 
 const SIZES = JSON.parse(

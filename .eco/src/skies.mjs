@@ -1,4 +1,4 @@
-// Four skies, one per teammate: dawn, day, dusk and night over the same planet. Each paints
+// Five skies over the same planet: dawn, day, rain, dusk and night. Each paints
 // everything above the horizon for a moment `u` in the loop (0 to 1, where 1 looks like 0) and
 // says how its light falls on the name, the ground and the sea. A hero is on its own and leaves
 // `spot` out. The team strip passes the middle and width of a person's slice, so the sun rises
@@ -440,6 +440,71 @@ function day(geo, spot) {
 	};
 }
 
+// ---- Rain -------------------------------------------------------------------------------------
+
+// A shower passing over, and the rainbow it leaves.
+function rain(geo, spot) {
+	const { W, horizon } = geo,
+		alone = spot === undefined;
+	const SKY = [25, 34, 33, 32, 32, 31, 31, 38],
+		CLOUD = [38, 38, 31, 32, 33],
+		BANDS = [21, 22, 24, 17, 7, 6];
+	// It stands on the planet, over the name or, in the strip, over the animal.
+	const wide = alone ? Math.min(180, W * 0.455) : spot.room * 0.47;
+	const bow = alone
+		? { a: wide, b: 102, thick: 12, x: (W - 1) / 2, y: 112 }
+		: { a: wide, b: Math.min(44, wide * 1.35), thick: Math.min(8, wide / 5), x: spot.x, y: 55 };
+	const clouds = alone
+		? [
+				{ kind: 2, ramp: CLOUD, x: 60, y: 20 },
+				{ kind: 0, ramp: CLOUD, x: 210, y: 12 },
+				{ kind: 2, ramp: CLOUD, x: 360, y: 24 },
+			]
+		: [{ kind: 1, ramp: CLOUD, x: spot.x + spot.room * 0.1, y: 14 }];
+	const random = rng(47);
+	const drops = Array.from({ length: Math.round(W / 3.4) }, () => ({
+		falls: (alone ? 14 : 8) + Math.floor(random() * 5),
+		long: 3 + Math.floor(random() * 3),
+		x: random() * W,
+		y: random(),
+	}));
+	return {
+		glint: 34,
+		land: [11, 12, 13, 14, 15, 16, 17],
+		letters: [16, 17, 18, 10],
+		light: (x) => 0.06 + 0.1 * Math.exp(-(((x - bow.x) / 120) ** 2)),
+		rim: [25, 18],
+		sea: [2, 3, 31, 32, 33],
+		shadow: 3,
+		paint(canvas, u) {
+			for (let x = 0; x < W; x++) {
+				const h = horizon(x);
+				for (let y = 0; y <= h; y++) {
+					canvas.set(x, y, tone(SKY, 1 - Math.exp(-(h - y) / 34), x, y));
+					// How far inside the outer edge of the arch this pixel is.
+					const dx = (x - bow.x) / bow.a,
+						dy = (y - bow.y) / bow.b,
+						f = Math.hypot(dx, dy) || 1,
+						deep = ((1 - f) * f) / Math.hypot(dx / bow.a, dy / bow.b) / bow.thick;
+					if (deep < 0 || deep >= 1) continue;
+					const shine = 0.78 + 0.16 * wave(u, 2, x / 190 - y / 130);
+					if (tone([0, 1], shine, x + 1, y + 3) === 1)
+						canvas.set(x, y, BANDS[Math.floor(deep * BANDS.length)]);
+				}
+			}
+			for (const d of drops) {
+				const span = alone ? 150 : 72,
+					y = Math.round(wrap(d.y + u * d.falls, 1) * span) - 8;
+				for (let i = 0; i < d.long; i++) {
+					const px = Math.round(wrap(d.x - (y + i) * 0.22, W));
+					if (y + i < horizon(px)) canvas.set(px, y + i, i === d.long - 1 ? 9 : 33);
+				}
+			}
+			drawCumulus(canvas, geo, clouds, u, alone ? 2 : 5);
+		},
+	};
+}
+
 // ---- Dusk -------------------------------------------------------------------------------------
 
 function dusk(geo, spot) {
@@ -506,4 +571,4 @@ function dusk(geo, spot) {
 	};
 }
 
-export const SKIES = { dawn, day, dusk, night };
+export const SKIES = { dawn, day, dusk, night, rain };

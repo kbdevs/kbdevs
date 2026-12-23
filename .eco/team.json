@@ -1,6 +1,7 @@
 [
 	{ "login": "ethan-leonard", "name": "Ethan", "sky": "dawn", "animal": "lion" },
 	{ "login": "blakeandersonw", "name": "Blake", "sky": "day", "animal": "bear" },
+	{ "login": "eeshankulk1", "name": "Eeshan", "sky": "rain", "animal": "tiger" },
 	{ "login": "Timmy0x", "name": "Timmy", "sky": "dusk", "animal": "wolf" },
 	{ "login": "kbdevs", "name": "Karsten", "sky": "night", "animal": "panther" },
 	{ "login": "d-bett", "name": "David", "sky": "dusk", "animal": "eagle", "headerOnly": true }

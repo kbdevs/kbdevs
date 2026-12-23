@@ -92,6 +92,36 @@ const BODY = {
 		stride: 4,
 		thick: 4,
 	},
+	tiger: {
+		colours: { b: 36, h: 37, k: 1, n: 21, s: 35, w: 25 },
+		far: [35, 35],
+		foot: 35,
+		legs: [
+			[6, 11, 0.5],
+			[9, 11, 0],
+			[19, 11, 0.75],
+			[22, 11, 0.25],
+		],
+		long: 5,
+		near: [36, 35],
+		rows: [
+			'.kk......................bb...bb...',
+			'kb.......................bbbbbbbb..',
+			'bb......................bbbkbkbbb..',
+			'.kk.....hhhhhh....hhhh..bbkbbbkbbb.',
+			'.bb..hhhkbbkbbhhhhkbbkhhkbbbbbbwwwn',
+			'..kkhkbbkbbkbbkbbbkbbkbbkkbbbwwwwww',
+			'..bbbkbbkbbkbbkbbkbbbkbbbkkwwwwww..',
+			'...bbkbbkbbkbbkbbkbbkbbkbbkkwwww...',
+			'...bbbkbbkbbkbbkbbbkbbbkbbbbww.....',
+			'...bbbkbbkbbbbbkbbbkbbbkbbbb.......',
+			'...sbbbkbbbbbbbbbbbbbbkbbbb........',
+			'...ssbbbbwwwwwwwwwwwbbbbbbs........',
+			'....ssss...........sssss...........',
+		],
+		stride: 4.2,
+		thick: 3,
+	},
 	wolf: {
 		colours: { b: 32, d: 31, h: 33, k: 1, s: 31, w: 34 },
 		far: [31, 31],
@@ -192,9 +222,9 @@ const EAGLE = {
 // Two beats, then a glide, in eighths of a cycle.
 const BEAT = ['up', 'level', 'down', 'level', 'up', 'level', 'down', 'level', ...Array(8).fill('level')];
 
-export const REACH = { bear: 30, eagle: 31, lion: 33, panther: 35, wolf: 31 };
+export const REACH = { bear: 30, eagle: 31, lion: 33, panther: 35, tiger: 35, wolf: 31 };
 // Ground covered in one full walk: a planted foot stays put for exactly two strides out of four.
-export const CYCLE = { bear: 16, eagle: 58, lion: 16, panther: 18, wolf: 17 };
+export const CYCLE = { bear: 16, eagle: 58, lion: 16, panther: 18, tiger: 17, wolf: 17 };
 
 const OUTLINE = 2;
 const SHADE = 13;

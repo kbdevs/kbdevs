@@ -7,7 +7,8 @@ import { ZOOM, animate, png } from './encode.mjs';
 import { HERO_FPS, createHero } from './hero.mjs';
 import { STRIP_FPS, createStrip } from './team.mjs';
 
-const PHONE = 232;
+const DESKTOP = 423,
+	PHONE = 232;
 const same = (a, b) => a.toLowerCase() === b.toLowerCase();
 
 // Everyone in the team picture, and `login` even when they are not in it.
@@ -29,16 +30,28 @@ export async function drawHero(dir, member, name = 'hero') {
 	await animate(phone, HERO_FPS, [{ path: path(dir, `${name}-small.webp`) }]);
 }
 
+// The nearest width that cuts into equal slices. The page gives them all the same room, so a slice
+// one pixel wider than the next would also be a hair shorter, and the join would show.
+export function slices(people, room) {
+	let W = room;
+	while ((W * ZOOM) % people !== 0) W++;
+	const wide = (W * ZOOM) / people;
+	return {
+		W,
+		cuts: Array.from({ length: people }, (_, i) => ({ from: i * wide, to: (i + 1) * wide })),
+	};
+}
+
 export async function drawStrip(dir, team) {
-	for (const [W, suffix] of [
-		[undefined, ''],
+	for (const [room, suffix] of [
+		[DESKTOP, ''],
 		[PHONE, '-small'],
 	]) {
+		const { W, cuts: edges } = slices(team.length, room);
 		const strip = createStrip(team, { W });
-		const cuts = team.map((_, i) => ({
-			from: Math.round((i * strip.W * ZOOM) / team.length),
+		const cuts = edges.map((cut, i) => ({
+			...cut,
 			path: path(dir, `team-${i + 1}${suffix}.webp`),
-			to: Math.round(((i + 1) * strip.W * ZOOM) / team.length),
 		}));
 		await animate(strip, STRIP_FPS, cuts);
 		if (suffix !== '') continue;

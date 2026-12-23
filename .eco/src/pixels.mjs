@@ -37,6 +37,10 @@ const HEX = [
 	'#64768b',
 	'#9fb2c3',
 	'#e3ecf3',
+	'#a8481f', // 35: a tiger's coat
+	'#e8772e',
+	'#ffa552',
+	'#253349', // 38: a rain cloud
 ];
 export const PALETTE = HEX.map((h) => [1, 3, 5].map((i) => Number.parseInt(h.slice(i, i + 2), 16)));
 

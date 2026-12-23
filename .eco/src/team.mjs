@@ -26,10 +26,13 @@ const FINE = Array.from({ length: 64 }, (_, i) => {
 export function createStrip(team, { W = 423 } = {}) {
 	const n = team.length,
 		tile = W / n,
-		names = team.map((m) => lettering(m.name, ['small'])),
+		// Everyone's name in the same size, the largest that fits them all.
+		names = ['small', 'tiny']
+			.map((size) => team.map((m) => lettering(m.name, [size])))
+			.find((set) => set.every((name) => name.width <= tile - 12)),
 		// With no room for big names (a phone, or a larger team), everything goes in small type.
-		tight = names.some((name) => name.width > tile - 12),
-		H = tight ? 102 : 118,
+		tight = names === undefined,
+		H = tight ? 102 : 99 + names[0].baseline,
 		cx = (W - 1) / 2,
 		drop = tight ? 9 : 13,
 		R = (cx * cx + drop * drop) / (2 * drop),
@@ -135,7 +138,7 @@ export function createStrip(team, { W = 423 } = {}) {
 			for (const [px, py] of names[j].points)
 				canvas.set(centre(names[j].width) + px, ground + 11 + py, 10);
 			let x = centre(6 + textWidth(total) + 8 + 7 + textWidth(streak));
-			const y = ground + 39;
+			const y = ground + 20 + names[j].baseline;
 			canvas.sprite(TREE, x, y + 1, { b: 16, h: 17, s: 15, t: 19 });
 			drawText(canvas, total, (x += 6), y, 9);
 			canvas.sprite(FLAME, (x += textWidth(total) + 8), y + 1, { a: 21, b: 23, c: 25 });
