@@ -15,7 +15,7 @@ Our mission is to build AI tools that help people create, learn, and have fun.
 - Security engineer @ [Eight Sleep](https://www.eightsleep.com) (summer 2026)
 - Member of technical staff @ [Cerebral Valley](https://cerebralvalley.ai) (2026)
 
-**Stats**
+**Stats (As of 12/22/26)**
 
 - **17** years old, coding since 11
 - **3.5x** inference throughput on NVIDIA B300s in benchmarks
