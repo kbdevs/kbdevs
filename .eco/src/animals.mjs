@@ -2,32 +2,65 @@
 // All of them face right. A leg is [hip column, hip row, when in the walk it steps].
 
 const BODY = {
-	fox: {
-		colours: { d: 20, k: 1, o: 22, r: 21, w: 25, y: 23 },
-		far: [20, 20],
-		foot: 19,
+	// Black on a night sky, so moonlight picks out its back.
+	panther: {
+		colours: { b: 1, e: 24, h: 2, k: 21, s: 1 },
+		edge: 7,
+		far: [1, 1],
+		foot: 1,
 		legs: [
 			[8, 9, 0.5],
 			[11, 9, 0],
-			[19, 9, 0.75],
-			[21, 9, 0.25],
+			[22, 9, 0.75],
+			[25, 9, 0.25],
 		],
-		long: 4,
-		near: [21, 21],
+		long: 6,
+		near: [2, 1],
 		rows: [
-			'..................o...o....',
-			'..................oy..oy...',
-			'..................ooyyoo...',
-			'.................ooooookoo.',
-			'ww.......yyyyyyyyooooooowwk',
-			'wwoo...yyoooooooooooowwww..',
-			'.woooooooooooooooooowww....',
-			'..rooooooooooooooooww......',
-			'....rrrrorooooooooow.......',
-			'.......rrr.rrrrrrrr........',
+			'............................bb.bb..',
+			'............................bbbbbb.',
+			'...........................bbbbebbb',
+			'.........hhhhhh....hhhhhhhbbbbbbbbk',
+			'......hhhbbbbbbhhhhbbbbbbbbbbbbbbb.',
+			'....hhbbbbbbbbbbbbbbbbbbbbbbbbbb...',
+			'..bbbbbbbbbbbbbbbbbbbbbbbbbbb......',
+			'.bb..bbbbbbbbbbbbbbbbbbbbbbb.......',
+			'bb...bbbbbbbbbbbbbbbbbbbbbbb.......',
+			'bb...bbbbbbbbsssssssbbbbbbbb.......',
+			'.bb...bbbbbb.........bbbbbb........',
+		],
+		stride: 4.5,
+		thick: 3,
+	},
+	lion: {
+		colours: { b: 29, d: 26, h: 30, k: 1, m: 27, n: 28, s: 28, t: 30 },
+		far: [28, 28],
+		foot: 27,
+		legs: [
+			[5, 11, 0.5],
+			[8, 11, 0],
+			[17, 11, 0.75],
+			[20, 11, 0.25],
+		],
+		long: 5,
+		near: [29, 28],
+		rows: [
+			'......................mmmmm......',
+			'....................mmmnnnmmm....',
+			'...................mmnnnbbbbm....',
+			'...................mnnnbbbkbbb...',
+			'.......hhhhhhhhhh.mmnnnbbbbbttk..',
+			'.....hhbbbbbbbbbbhmnnnnnbbttttt..',
+			'...bbbbbbbbbbbbbbbmmnnnnnsttt....',
+			'..b.bbbbbbbbbbbbbbmmnnnnnnmm.....',
+			'.b..bbbbbbbbbbbbbbbmmnnnnmm......',
+			'.b..sbbbbbbbbbbbbbbbmmmnmm.......',
+			'.b..ssbbbbbbbbbbbbbbbmmmb........',
+			'mm...ssbbbsssssssbbbbbbb.........',
+			'mm....ssss.......sssss...........',
 		],
 		stride: 4,
-		thick: 1,
+		thick: 3,
 	},
 	bear: {
 		colours: { b: 28, h: 29, k: 1, s: 27, t: 30 },
@@ -59,79 +92,40 @@ const BODY = {
 		stride: 4,
 		thick: 4,
 	},
-	deer: {
-		colours: { k: 1, o: 20, w: 25, y: 21, Y: 22 },
-		far: [19, 19],
-		foot: 19,
+	wolf: {
+		colours: { b: 32, d: 31, h: 33, k: 1, s: 31, w: 34 },
+		far: [31, 31],
+		foot: 31,
 		legs: [
-			[3, 14, 0.5],
-			[6, 14, 0],
-			[14, 14, 0.75],
-			[16, 14, 0.25],
+			[7, 10, 0.5],
+			[10, 10, 0],
+			[18, 10, 0.75],
+			[21, 10, 0.25],
 		],
-		long: 8,
-		near: [20, 20],
+		long: 6,
+		near: [32, 31],
 		rows: [
-			'..............w..w..w..',
-			'..............w.w..w...',
-			'...............ww.ww...',
-			'................w.w....',
-			'..............YYYYY....',
-			'................YYkYY..',
-			'................YYYYYYk',
-			'...............YYYyy...',
-			'..............YYYy.....',
-			'w..YYYYYYYYYYYYYYy.....',
-			'wYYYYyYyYYYYYYYYyy.....',
-			'.YYyyyyyyyyyYYYyyy.....',
-			'.yyyyywwwyyyyyyyy......',
-			'.yyyoowwwwwoyyyyo......',
-			'..yyo........oyoo......',
+			'......................d...d....',
+			'......................bd.bd....',
+			'......................bbbbb....',
+			'.....................hbbbkbb...',
+			'.........hhhhhhh..hhhbbbbbbwwwk',
+			'.....hhhhbbbbbbbhhbbbbbbbwwwww.',
+			'..hhhbbbbbbbbbbbbbbbbbbwwww....',
+			'.dbbbbbbbbbbbbbbbbbbbbwwww.....',
+			'dbbb..sbbbbbbbbbbbbbbbwww......',
+			'dbb...sbbbbbbbbbbbbbbbww.......',
+			'.w....ssbbbwwwwwwwbbbbb........',
+			'.......sss.........sss.........',
 		],
-		stride: 4.5,
-		thick: 1,
+		stride: 4.2,
+		thick: 2,
 	},
 };
 
-// A rabbit hops instead: crouch, push, fly, land.
-const HOP = [
-	[
-		'.....c.c...',
-		'.....w.w...',
-		'.....w.w...',
-		'.....www...',
-		'..bbbwwkw..',
-		'.bwwwwwww..',
-		'bwwwwwwb...',
-		'wwwwwbwb...',
-		'.bbbb.bb...',
-	],
-	[
-		'......c.c...',
-		'.....w.w....',
-		'.....w.w....',
-		'....bwwww...',
-		'..bwwwwwkw..',
-		'.bwwwwwwww..',
-		'wwwwwwwwb...',
-		'.bbww.bwb...',
-		'..bbb...bb..',
-	],
-	[
-		'....cc.......',
-		'.....ww.cc...',
-		'......wwww...',
-		'..bwwwwwwkw..',
-		'.bwwwwwwwww..',
-		'wwwwwwwwwbb..',
-		'.bbwb...bwb..',
-		'bbb.......bb.',
-	],
-];
-
-export const REACH = { bear: 30, deer: 23, fox: 27, rabbit: 12 };
+export const REACH = { bear: 30, lion: 33, panther: 35, wolf: 31 };
 // Ground covered in one full walk: a planted foot stays put for exactly two strides out of four.
-export const CYCLE = { bear: 16, deer: 18, fox: 16, rabbit: 22 };
+export const CYCLE = { bear: 16, lion: 16, panther: 18, wolf: 17 };
 
 const OUTLINE = 2;
 const SHADE = 13;
@@ -151,23 +145,6 @@ export function drawAnimal(canvas, kind, x, floor, phase) {
 			}
 		});
 	};
-	const flat = (colours) => Object.fromEntries(Object.keys(colours).map((c) => [c, OUTLINE]));
-
-	if (kind === 'rabbit') {
-		const air = beat < 0.35 ? 0 : Math.sin(((beat - 0.35) / 0.65) * Math.PI);
-		const rows = HOP[beat < 0.22 ? 0 : beat < 0.42 ? 1 : beat < 0.86 ? 2 : 1];
-		const top = Math.round(middle + 1 - rows.length - air * 6),
-			colours = { b: 8, c: 9, k: 1, w: 10 };
-		for (let i = 2; i < 10; i++) canvas.set(left + i, floor(left + i) + 1, SHADE);
-		for (const [dx, dy] of [
-			[-1, 0],
-			[1, 0],
-			[0, -1],
-		])
-			sprite(rows, left + dx, top + dy, flat(colours));
-		sprite(rows, left, top, colours);
-		return;
-	}
 
 	const a = BODY[kind];
 	const bob = Math.sin(beat * Math.PI * 4) > 0.3 ? 1 : 0;
@@ -191,7 +168,8 @@ export function drawAnimal(canvas, kind, x, floor, phase) {
 	};
 	for (let i = 2; i < REACH[kind] - 6; i++) canvas.set(left + i, floor(left + i) + 1, SHADE);
 	a.legs.forEach((l, i) => i % 2 === 0 && leg(l, a.far));
-	sprite(a.rows, left, top - 1, flat(a.colours));
+	const edge = Object.fromEntries(Object.keys(a.colours).map((c) => [c, a.edge ?? OUTLINE]));
+	sprite(a.rows, left, top - 1, edge);
 	sprite(a.rows, left, top, a.colours);
 	a.legs.forEach((l, i) => i % 2 === 1 && leg(l, a.near));
 }

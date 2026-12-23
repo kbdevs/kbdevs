@@ -33,6 +33,10 @@ const HEX = [
 	'#96593a',
 	'#c2834f',
 	'#e6b67c', // 30
+	'#3a4659', // 31: a wolf's coat
+	'#64768b',
+	'#9fb2c3',
+	'#e3ecf3',
 ];
 export const PALETTE = HEX.map((h) => [1, 3, 5].map((i) => Number.parseInt(h.slice(i, i + 2), 16)));
 
