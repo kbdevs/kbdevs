@@ -9,10 +9,12 @@ if (!login) throw new Error('LOGIN is required');
 const base = `https://raw.githubusercontent.com/${login}/${login}/output`;
 
 const profile = JSON.parse(await readFile('profile.json', 'utf8'));
-const team = await loadTeam();
+const team = await loadTeam(login);
 const me = team.find((m) => m.login.toLowerCase() === login.toLowerCase());
 if (me === undefined) throw new Error(`${login} is not in team.json`);
 me.name = profile.name || me.name;
+// Someone with `headerOnly` gets the header and their own words, without the team picture.
+const strip = me.headerOnly ? [] : team;
 const socials = Object.keys(SOCIALS)
 	.map((kind) => [kind, profile.socials?.[kind]])
 	.filter(([, handle]) => handle);
@@ -20,12 +22,12 @@ const socials = Object.keys(SOCIALS)
 await rm('dist', { force: true, recursive: true });
 await mkdir('dist');
 await drawHero('dist', me);
-await drawStrip('dist', team);
+if (strip.length > 0) await drawStrip('dist', strip);
 await drawButtons(
 	'dist',
 	socials.map(([kind]) => kind),
 );
-await writeFile('README.md', readme({ base, profile, socials, team }));
+await writeFile('README.md', readme({ base, profile, socials, team: strip }));
 console.info(
-	`Drew ${me.login}: ${me.total.toLocaleString('en-US')} contributions, ${me.streak}-day streak, ${team.length} teammates.`,
+	`Drew ${me.login}: ${me.total.toLocaleString('en-US')} contributions, ${me.streak}-day streak, ${strip.length} in the team picture.`,
 );

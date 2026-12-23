@@ -1,5 +1,5 @@
 // The team's animals. Bodies are drawn as text; legs swing from the hip, so a walk is one number.
-// All of them face right. A leg is [hip column, hip row, when in the walk it steps].
+// All of them face right, and all but the eagle walk. A leg is [hip column, hip row, when in the walk it steps].
 
 const BODY = {
 	// Black on a night sky, so moonlight picks out its back.
@@ -123,9 +123,78 @@ const BODY = {
 	},
 };
 
-export const REACH = { bear: 30, lion: 33, panther: 35, wolf: 31 };
+// An eagle flies instead: one body, and a wing that is up, level or down.
+const EAGLE = {
+	colours: { b: 27, d: 26, h: 28, k: 1, o: 22, s: 26, v: 34, w: 10, y: 23 },
+	body: [
+		'......................wwww.....',
+		'...............hhhhhhwwwwwwo...',
+		'ww.......hhhhhbbbbbbbwwwwkwooo.',
+		'wwwwwwhhhbbbbbbbbbbbbwwwwwwoooo',
+		'vwwwwwsbbbbbbbbbbbbbbbwwwv....o',
+		'.vvv...sssbbbbbbbbbbsss........',
+		'...........ssssssss............',
+		'..........yy.yy................',
+	],
+	// Each wing: how far above the body's first row it starts, then its rows.
+	wings: {
+		up: [
+			10,
+			[
+				'....d..d.......................',
+				'....dd.dd.d....................',
+				'.....dd.dddd...................',
+				'.....dddbddbd..................',
+				'......ddbbdbbd.................',
+				'.......dbbbbbbh................',
+				'.......ddbbbbbbh...............',
+				'........dbbbbbbbh..............',
+				'........ddbbbbbbbh.............',
+				'.........dbbbbbbbbh............',
+				'.........ddbbbbbbbbh...........',
+				'..........dbbbbbbbbh...........',
+				'...........dbbbbbbb............',
+				'............ddbbbb.............',
+			],
+		],
+		level: [
+			6,
+			[
+				'..d..d.........................',
+				'..dd.ddd.......................',
+				'...ddddbbhh....................',
+				'....dddbbbbbhhh................',
+				'......ddbbbbbbbhh..............',
+				'.......dddbbbbbbbh.............',
+				'..........dbbbbbbbh............',
+				'............dbbbbbbb...........',
+				'..............dbbbb............',
+			],
+		],
+		down: [
+			-3,
+			[
+				'...........hhhhhhhh............',
+				'..........hbbbbbbbb............',
+				'.........hbbbbbbbbd............',
+				'........hbbbbbbbbd.............',
+				'.......hbbbbbbbdd..............',
+				'......ddbbbbbddd...............',
+				'......dddbbddd.................',
+				'.....dd.dd.dd..................',
+				'.....d..d..d...................',
+			],
+		],
+	},
+	// How high its body flies above the ground, clear of the name and most of the trees.
+	high: 20,
+};
+// Two beats, then a glide, in eighths of a cycle.
+const BEAT = ['up', 'level', 'down', 'level', 'up', 'level', 'down', 'level', ...Array(8).fill('level')];
+
+export const REACH = { bear: 30, eagle: 31, lion: 33, panther: 35, wolf: 31 };
 // Ground covered in one full walk: a planted foot stays put for exactly two strides out of four.
-export const CYCLE = { bear: 16, lion: 16, panther: 18, wolf: 17 };
+export const CYCLE = { bear: 16, eagle: 58, lion: 16, panther: 18, wolf: 17 };
 
 const OUTLINE = 2;
 const SHADE = 13;
@@ -145,6 +214,28 @@ export function drawAnimal(canvas, kind, x, floor, phase) {
 			}
 		});
 	};
+
+	if (kind === 'eagle') {
+		const rise = Math.round(Math.sin(beat * Math.PI * 2)),
+			top = middle - EAGLE.high + rise;
+		const [above, wing] = EAGLE.wings[BEAT[Math.floor(beat * BEAT.length)]];
+		const edge = Object.fromEntries(Object.keys(EAGLE.colours).map((c) => [c, OUTLINE]));
+		for (const [rows, at] of [
+			[EAGLE.body, top],
+			[wing, top - above],
+		]) {
+			// Outlined all round, or its beak is lost against a sunset.
+			for (const [dx, dy] of [
+				[0, -1],
+				[0, 1],
+				[-1, 0],
+				[1, 0],
+			])
+				sprite(rows, left + dx, at + dy, edge);
+			sprite(rows, left, at, EAGLE.colours);
+		}
+		return;
+	}
 
 	const a = BODY[kind];
 	const bob = Math.sin(beat * Math.PI * 4) > 0.3 ? 1 : 0;

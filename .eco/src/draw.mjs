@@ -8,11 +8,13 @@ import { HERO_FPS, createHero } from './hero.mjs';
 import { STRIP_FPS, createStrip } from './team.mjs';
 
 const PHONE = 232;
+const same = (a, b) => a.toLowerCase() === b.toLowerCase();
 
-export async function loadTeam() {
+// Everyone in the team picture, and `login` even when they are not in it.
+export async function loadTeam(login) {
 	const roster = JSON.parse(await readFile(new URL('../team.json', import.meta.url), 'utf8'));
 	return Promise.all(
-		roster.map(async (m) => {
+		roster.filter((m) => !m.headerOnly || same(m.login, login)).map(async (m) => {
 			const cal = await calendar(m.login);
 			return { ...m, cal, streak: await streak(m.login, cal.days), total: cal.total };
 		}),

@@ -53,6 +53,7 @@ export function readme({ base, profile, socials, team }) {
 		if (items.length === 0) continue;
 		lines.push(`**${title}**`, '', ...items.map((item) => `- ${item}`), '');
 	}
+	if (team.length === 0) return lines.join('\n');
 	// One line with no spaces, so the slices meet as a single picture.
 	lines.push(
 		`<p>${team
