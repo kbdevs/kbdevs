@@ -1,4 +1,4 @@
-<!-- Drawn by github.com/kbdevs/eco-readme from profile.json. Edit profile.json, not this file. -->
+<!-- Drawn by .eco from profile.json. Edit profile.json, not this file. -->
 
 <a href="https://ecogpt.com"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/kbdevs/kbdevs/output/hero.png"><source media="(max-width: 543px)" srcset="https://raw.githubusercontent.com/kbdevs/kbdevs/output/hero-small.webp"><img alt="Karsten. A year of contributions, growing as a forest on a small planet." src="https://raw.githubusercontent.com/kbdevs/kbdevs/output/hero.webp" width="100%"></picture></a>
 
