@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Pictures in dist/ go to the output branch as one commit with no history, so the repo never grows.
-# README.md is committed only when its words or layout changed.
+# README.md is committed only when a link or the layout changed. Its words are the person's own.
 set -euo pipefail
 bot=(-c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com')
 root=$(git rev-parse --show-toplevel)

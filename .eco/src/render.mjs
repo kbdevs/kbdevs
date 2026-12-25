@@ -1,5 +1,5 @@
-// Draws one teammate's profile from the profile.json in this folder: pictures in dist/, and the
-// README.md around them. LOGIN=<github login> node src/render.mjs
+// Draws one teammate's profile from the profile.json in this folder: pictures in dist/, and their
+// places in README.md, whose words are left alone. LOGIN=<github login> node src/render.mjs
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { drawButtons, drawHero, drawStrip, loadTeam } from './draw.mjs';
 import { SOCIALS, readme } from './readme.mjs';
@@ -27,7 +27,11 @@ await drawButtons(
 	'dist',
 	socials.map(([kind]) => kind),
 );
-await writeFile('README.md', readme({ base, profile, socials, team: strip }));
+const current = await readFile('README.md', 'utf8').catch((error) => {
+	if (error.code === 'ENOENT') return '';
+	throw error;
+});
+await writeFile('README.md', readme({ base, current, profile, socials, team: strip }));
 console.info(
 	`Drew ${me.login}: ${me.total.toLocaleString('en-US')} contributions, ${me.streak}-day streak, ${strip.length} in the team picture.`,
 );

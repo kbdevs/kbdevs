@@ -1,4 +1,5 @@
-// The README around the pictures: this person's own words from profile.json, then the team.
+// The README: the kit's pictures and links, and this person's own words. The words in profile.json
+// only start the page. After that they are edited in README.md, and a redraw never touches them.
 export const SOCIALS = {
 	x: { label: 'X', text: (h) => `@${h}`, url: (h) => `https://x.com/${h}` },
 	instagram: { label: 'Instagram', text: (h) => `@${h}`, url: (h) => `https://instagram.com/${h}` },
@@ -14,9 +15,21 @@ const attr = (s) =>
 		.replaceAll('<', '&lt;')
 		.replaceAll('>', '&gt;');
 
-// No counts in here: they are in the pictures, and a README that only changes with its words is only
-// committed then.
-export function readme({ base, profile, socials, team }) {
+const NOTE =
+	'<!-- Edit the words here, and they stay. .eco redraws only the pictures and link buttons, from profile.json. -->';
+
+// How each part the kit owns is found again in a README someone has edited.
+const picture = (name) => `(?:(?!</p>).)*?/output/${name}\\.webp(?:(?!</p>).)*</p>`;
+const PARTS = {
+	note: /<!-- (?:Drawn by .*?|Edit the words here, .*?) -->/,
+	hero: /<a href="https:\/\/ecogpt\.com"><picture>(?:(?!<\/a>).)*\/output\/hero\.webp(?:(?!<\/a>).)*<\/a>/,
+	links: new RegExp(`<p>${picture('join')}`),
+	strip: new RegExp(`<p>${picture('team-1')}`),
+};
+
+// `current` is the README as it stands, if there is one. No counts in here: they are in the pictures,
+// so a redraw only commits a README when a link or the layout changed.
+export function readme({ base, current = '', profile, socials, team }) {
 	const file = (name) => `${base}/${name}`;
 	const link = (href, inner) => `<a href="${attr(href)}">${inner}</a>`;
 	// People who ask for less motion get the still. Phones get a cut drawn for their width.
@@ -25,20 +38,14 @@ export function readme({ base, profile, socials, team }) {
 		(small ? `<source media="(max-width: 543px)" srcset="${file(`${name}-small.webp`)}">` : '') +
 		`<img alt="${attr(alt)}" src="${file(`${name}.webp`)}" ${size}></picture>`;
 
-	const lines = [
-		'<!-- Drawn by .eco from profile.json. Edit profile.json, not this file. -->',
-		'',
-		link(
-			'https://ecogpt.com',
-			moving(
-				'hero',
-				`${profile.name}. A year of contributions, growing as a forest on a small planet.`,
-				'width="100%"',
-			),
+	const hero = link(
+		'https://ecogpt.com',
+		moving(
+			'hero',
+			`${profile.name}. A year of contributions, growing as a forest on a small planet.`,
+			'width="100%"',
 		),
-		'',
-	];
-	for (const paragraph of profile.intro ?? []) lines.push(paragraph, '');
+	);
 	const buttons = socials.map(([kind, handle]) =>
 		link(
 			SOCIALS[kind].url(handle),
@@ -48,23 +55,31 @@ export function readme({ base, profile, socials, team }) {
 	buttons.push(
 		link('https://ecogpt.com/careers', moving('join', 'Join the Eco team', 'height="36"', false)),
 	);
-	lines.push(`<p>${buttons.join('&nbsp;')}</p>`, '');
-	for (const [title, items] of Object.entries(profile.sections ?? {})) {
-		if (items.length === 0) continue;
-		lines.push(`**${title}**`, '', ...items.map((item) => `- ${item}`), '');
-	}
-	if (team.length === 0) return lines.join('\n');
+	const links = `<p>${buttons.join('&nbsp;')}</p>`;
 	// One line with no spaces, so the slices meet as a single picture.
-	lines.push(
-		`<p>${team
-			.map((m, i) =>
-				link(
-					`https://github.com/${m.login}`,
-					moving(`team-${i + 1}`, `${m.name} on GitHub`, `width="${100 / team.length}%"`),
-				),
-			)
-			.join('')}</p>`,
-		'',
+	const slices = team.map((m, i) =>
+		link(
+			`https://github.com/${m.login}`,
+			moving(`team-${i + 1}`, `${m.name} on GitHub`, `width="${100 / team.length}%"`),
+		),
 	);
-	return lines.join('\n');
+	const strip = team.length === 0 ? '' : `<p>${slices.join('')}</p>`;
+	const drawn = { note: NOTE, hero, links, strip };
+
+	// Already on the template: swap each part where it stands. One they took out stays out.
+	if (['hero', 'links', 'strip'].some((part) => PARTS[part].test(current))) {
+		let page = current;
+		for (const [part, pattern] of Object.entries(PARTS))
+			page = page.replace(pattern, () => drawn[part]);
+		return page;
+	}
+
+	// First draw: the pictures go around the README they already had, or the words in profile.json.
+	const sections = Object.entries(profile.sections ?? {})
+		.filter(([, items]) => items.length > 0)
+		.flatMap(([title, items]) => [`**${title}**`, items.map((item) => `- ${item}`).join('\n')]);
+	const words = current.trim()
+		? [current.trim(), links]
+		: [...(profile.intro ?? []), links, ...sections];
+	return `${[NOTE, hero, ...words, strip].filter(Boolean).join('\n\n')}\n`;
 }

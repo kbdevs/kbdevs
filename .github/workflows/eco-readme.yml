@@ -1,4 +1,5 @@
-# Draws this profile from profile.json with the kit in .eco. The kit is a copy: it is edited in
+# Draws the pictures and link buttons in README.md with the kit in .eco, and leaves the words in
+# README.md alone. The kit is a copy: it is edited in
 # ecogpt-mono, in hq/tools/github-profile, and an update replaces .eco and this file.
 name: eco readme
 
