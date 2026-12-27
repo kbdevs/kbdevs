@@ -26,7 +26,9 @@ export function parseCalendar(html) {
 	}
 	days.sort((a, b) => a.date.localeCompare(b.date));
 	const total = days.reduce((sum, day) => sum + day.count, 0);
-	if (days.length < 300 || total !== number(heading[1]))
+	// The heading updates first, so through a busy day it runs a little ahead of the daily counts.
+	const shown = number(heading[1]);
+	if (days.length < 300 || Math.abs(shown - total) > Math.max(5, shown * 0.01))
 		throw new Error('GitHub contribution total does not match its daily counts');
 	for (let i = 1; i < days.length; i++)
 		if (Date.parse(days[i].date) - Date.parse(days[i - 1].date) !== DAY)
@@ -35,7 +37,7 @@ export function parseCalendar(html) {
 	return {
 		cols: Math.ceil((lead + days.length) / 7),
 		days: days.map((day, i) => ({ ...day, col: Math.floor((lead + i) / 7), row: (lead + i) % 7 })),
-		total,
+		total: shown,
 	};
 }
 
