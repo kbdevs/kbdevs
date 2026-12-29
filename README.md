@@ -17,7 +17,7 @@ Our mission is to build AI tools that help people create, learn, and have fun.
 
 **Stats (As of 12/29/26)**
 
-- **17** years old, coding since 11
+- **17** years old, coding since 11, sold an ai aimbot at 13
 - **30k+** downloads of the AI humanizer and detector I trained, open on [Hugging Face](https://huggingface.co/ecogpt)
 - **3.5x** inference throughput on NVIDIA B300s in benchmarks
 - **51%** less time to first token in production
